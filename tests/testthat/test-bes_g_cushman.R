@@ -1,7 +1,7 @@
-set.seed(2021-10-11)
-ce2 = bes_g_cushman(gradient, 1000)
+test_that("bes_g_cushman returns one entropy value per gradient layer", {
+  set.seed(2021-10-11)
+  ce2 = bes_g_cushman(gradient, 1000)
 
-test_that("bes_g_cushman works", {
   expect_equal(nrow(ce2), 11)
   expect_equal(ncol(ce2), 4)
   # expect_equal(ce2$mean_slope[[1]], 12.8, tolerance = 0.001)
