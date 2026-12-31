@@ -18,7 +18,6 @@ Description: Calculates several entropy metrics for spatial data
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Depends: 
     R (>= 3.1)
 LinkingTo: 
@@ -38,3 +37,4 @@ Suggests:
 Config/testthat/edition: 3
 URL: https://jakubnowosad.com/bespatial/
 BugReports: https://github.com/Nowosad/bespatial/issues
+Config/roxygen2/version: 8.1.0
