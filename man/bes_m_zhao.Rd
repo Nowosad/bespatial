@@ -7,7 +7,8 @@
 bes_m_zhao(x, neighbourhood = 4)
 }
 \arguments{
-\item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters}
+\item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters.
+Use whole numbers for class IDs and \code{NA} for missing cells.}
 
 \item{neighbourhood}{The number of directions in which cell adjacencies are
 considered as neighbours: 4 (rook's case), 8 (queen's case)}

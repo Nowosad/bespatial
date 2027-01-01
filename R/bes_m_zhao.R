@@ -2,7 +2,8 @@
 #' 
 #' Calculates Zhao's entropy for landscape mosaics based on the Wasserstein metric (2019) 
 #'
-#' @param x SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters
+#' @param x SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters.
+#'   Use whole numbers for class IDs and `NA` for missing cells.
 #' @param neighbourhood The number of directions in which cell adjacencies are
 #' considered as neighbours: 4 (rook's case), 8 (queen's case) 
 #'

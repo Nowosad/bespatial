@@ -2,7 +2,8 @@
 #' 
 #' Calculates Cushman's configurational entropy for landscape mosaics (2015)
 #'
-#' @param x SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters
+#' @param x SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters.
+#'   Use whole numbers for class IDs and `NA` for missing cells.
 #' @param nr_of_permutations Number of permutations performed on each input raster to calculate
 #'   possible distribution of total edge values
 #' @param independent Should an independent set of permutations be performed for each input raster?

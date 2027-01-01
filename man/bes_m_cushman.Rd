@@ -7,7 +7,8 @@
 bes_m_cushman(x, nr_of_permutations, independent = FALSE)
 }
 \arguments{
-\item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters}
+\item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters.
+Use whole numbers for class IDs and \code{NA} for missing cells.}
 
 \item{nr_of_permutations}{Number of permutations performed on each input raster to calculate
 possible distribution of total edge values}
