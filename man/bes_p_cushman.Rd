@@ -9,15 +9,17 @@ bes_p_cushman(x, nr_of_permutations, independent = FALSE)
 \arguments{
 \item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more rasters with one value and NAs}
 
-\item{nr_of_permutations}{Number of permutations performed on each input raster to calculate
-possible distribution of the number of nearest neighbors}
+\item{nr_of_permutations}{Number of permutations (an integer of at least 2).}
 
 \item{independent}{Should an independent set of permutations be performed for each input raster?
 \code{TRUE}/\code{FALSE}.
 Use \code{FALSE} (default) when each of your input rasters has the same configuration.}
 }
 \value{
-A tibble
+A tibble with one row per layer.
+The score is \code{NA} if a layer has fewer than two points or all permutations
+give the same mean pairwise distance.
+With \code{independent = FALSE}, all scores are \code{NA} if the first score is \code{NA}.
 }
 \description{
 Calculates Cushman's configurational entropy for point patterns (2021)

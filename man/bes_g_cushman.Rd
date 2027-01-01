@@ -9,15 +9,15 @@ bes_g_cushman(x, nr_of_permutations = 1000, independent = FALSE)
 \arguments{
 \item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more continuous rasters}
 
-\item{nr_of_permutations}{Number of permutations performed on each input raster to calculate
-possible distribution of "slope" values}
+\item{nr_of_permutations}{Number of permutations (an integer of at least 2).}
 
 \item{independent}{Should an independent set of permutations be performed for each input raster?
 \code{TRUE}/\code{FALSE}.
 Use \code{FALSE} (default) when each of your input rasters has the same configuration.}
 }
 \value{
-A tibble
+A tibble with one row per layer.
+The score is \code{NA} if all permutations give the same slope.
 }
 \description{
 Calculates Cushman's configurational entropy for surfaces (2021)

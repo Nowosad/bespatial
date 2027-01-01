@@ -10,15 +10,15 @@ bes_m_cushman(x, nr_of_permutations, independent = FALSE)
 \item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters.
 Use whole numbers for class IDs and \code{NA} for missing cells.}
 
-\item{nr_of_permutations}{Number of permutations performed on each input raster to calculate
-possible distribution of total edge values}
+\item{nr_of_permutations}{Number of permutations (an integer of at least 2).}
 
 \item{independent}{Should an independent set of permutations be performed for each input raster?
 \code{TRUE}/\code{FALSE}.
 Use \code{FALSE} (default) when each of your input rasters has the same configuration (proportion of categories).}
 }
 \value{
-A tibble
+A tibble with one row per layer.
+The score is \code{NA} if all permutations give the same total edge length.
 }
 \description{
 Calculates Cushman's configurational entropy for landscape mosaics (2015)
