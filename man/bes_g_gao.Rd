@@ -32,11 +32,10 @@ A tibble
 Calculates the Boltzmann entropy of a landscape gradient by Gao (2017, 2019)
 }
 \details{
-The method for computing the Boltzmann entropy of a landscape
-gradient works on integer values that are either positive or equals to zero.
-This function automatically rounds values to the nearest integer value
-(rounding halfway cases away from zero) and negative values are shifted to
-positive values.
+Both methods use negative values directly.
+They round each cell value to the nearest integer.
+For example, \code{1.5} rounds to \code{2} and \code{-1.5} rounds to \code{-2}.
+The same rounding rule applies to the average of each 2 by 2 block of cells.
 }
 \examples{
 library(terra)

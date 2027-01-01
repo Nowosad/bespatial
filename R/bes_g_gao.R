@@ -10,11 +10,10 @@
 #' for the aggregation-based method (Gao et al., 2019).
 #' @param na_adjust Should the output value be adjusted to the proportion of not missing cells? Either TRUE (default) or FALSE
 #'
-#' @details The method for computing the Boltzmann entropy of a landscape
-#' gradient works on integer values that are either positive or equals to zero.
-#' This function automatically rounds values to the nearest integer value
-#' (rounding halfway cases away from zero) and negative values are shifted to
-#' positive values.
+#' @details Both methods use negative values directly.
+#' They round each cell value to the nearest integer.
+#' For example, `1.5` rounds to `2` and `-1.5` rounds to `-2`.
+#' The same rounding rule applies to the average of each 2 by 2 block of cells.
 #'
 #' @references Gao, Peichao, Hong Zhang, and Zhilin Li. "A hierarchy-based
 #' solution to calculate the configurational entropy of landscape gradients."
