@@ -14,7 +14,8 @@ Use whole numbers for class IDs and \code{NA} for missing cells.}
 considered as neighbours: 4 (rook's case), 8 (queen's case)}
 }
 \value{
-A tibble
+A tibble with one row per layer.
+Layers with fewer than two non-missing cells have an entropy of \code{NA}.
 }
 \description{
 Calculates Zhao's entropy for landscape mosaics based on the Wasserstein metric (2019)
