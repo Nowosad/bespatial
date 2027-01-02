@@ -30,3 +30,8 @@ test_that("bes_m_zhao matches reference entropy values for five mosaic configura
                c(0, 0.1733, 0.3219, 0.3849, 1), tolerance = 0.001)
 })
 
+test_that("Zhao's entropy keeps patches on opposite edges of a global raster separate", {
+  x = terra::rast(nrows = 2, ncols = 3, vals = c(1, NA, 1, NA, 2, NA))
+  composition = 1 - log(2) / log(6)
+  expect_equal(bes_m_zhao(x)$value, composition)
+})

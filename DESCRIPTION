@@ -31,9 +31,8 @@ Imports:
     comat,
     Rcpp,
     Rdpack (>= 0.7),
-    terra (>= 1.8-10),
-    tibble,
-    landscapemetrics
+    terra (>= 1.9-67),
+    tibble
 Suggests: 
     covr,
     testthat (>= 3.0.0)
