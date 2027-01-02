@@ -1,5 +1,4 @@
 test_that("bes_m_zhao matches reference entropy values for five mosaic configurations", {
-  set.seed(2021-10-11)
   m1 = matrix(1, nrow = 7, ncol = 7)
   m2 = matrix(c(rep(1, 16), rep(2, 14), rep(3, 12), rep(4, 7)),
               nrow = 7, ncol = 7)

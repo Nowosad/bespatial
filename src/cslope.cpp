@@ -3,7 +3,6 @@
 #include <RcppArmadillo.h>
 using namespace Rcpp;
 
-// @export
 // [[Rcpp::export]]
 NumericMatrix cslope(NumericMatrix x,
                      const arma::imat directions) {
@@ -13,7 +12,6 @@ NumericMatrix cslope(NumericMatrix x,
   NumericMatrix result(nrows, ncols);
 
   // create neighbors coordinates
-  IntegerMatrix dirs = 4;
   IntegerMatrix tmp = comat::create_neighborhood(directions);
   int neigh_len = tmp.nrow();
   std::vector<std::vector<int> > neig_coords;
@@ -29,7 +27,7 @@ NumericMatrix cslope(NumericMatrix x,
       if (!std::isfinite(focal))
         continue;
       double diff = 0;
-      int n = 0;
+      // int n = 0;
       for (int h = 0; h < neigh_len; h++) {
         int neig_col = neig_coords[h][0] + col;
         int neig_row = neig_coords[h][1] + row;
