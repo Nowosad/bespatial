@@ -2,7 +2,7 @@
 % Please edit documentation in R/bes_g_gao.R
 \name{bes_g_gao}
 \alias{bes_g_gao}
-\title{Boltzmann entropy of a landscape gradient}
+\title{Gao's methods for calculating the Boltzmann entropy of a landscape gradient}
 \usage{
 bes_g_gao(
   x,
@@ -15,9 +15,10 @@ bes_g_gao(
 \arguments{
 \item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array.}
 
-\item{method}{A method used. Either "hierarchy" for
-the hierarchy-based method (Gao et al., 2017) or "aggregation" (default)
-for the aggregation-based method (Gao et al., 2019).}
+\item{method}{Use \code{"hierarchy"} for the hierarchy-based method
+\insertCite{gaoHierarchybasedSolutionCalculate2017a,Gao2018}{bespatial}
+or \code{"aggregation"} (default) for the aggregation-based method
+\insertCite{gaoAggregationbasedMethodComputing2019b}{bespatial}.}
 
 \item{na_adjust}{Should the output value be adjusted to the proportion of not missing cells? Either TRUE (default) or FALSE}
 
@@ -35,7 +36,9 @@ A tibble with one row per layer and four columns.
 }
 }
 \description{
-Calculates the Boltzmann entropy of a landscape gradient by Gao (2017, 2019)
+Calculates the Boltzmann entropy of a landscape gradient using Gao's methods
+as implemented in the \code{belg} package
+\insertCite{nowosadBelgToolCalculating2020}{bespatial}.
 }
 \details{
 Both methods use negative values directly.
@@ -51,16 +54,5 @@ gg1 = bes_g_gao(gradient)
 plot(gradient, main = round(gg1$value, 2))
 }
 \references{
-Gao, Peichao, Hong Zhang, and Zhilin Li. "A hierarchy-based
-solution to calculate the configurational entropy of landscape gradients."
-Landscape Ecology 32.6 (2017): 1133-1146.
-
-Gao, Peichao, Hong Zhang, and Zhilin Li. "An efficient
-analytical method for computing the Boltzmann entropy of a landscape
-gradient." Transactions in GIS (2018).
-
-Gao, Peichao and Zhilin Li. "Aggregation-based method
-for computing absolute Boltzmann entropy of landscape gradient
-with full thermodynamic consistency"
-Landscape Ecology (2019)
+\insertAllCited{}
 }

@@ -25,7 +25,8 @@ A tibble with one row per layer and four columns.
 Layers with fewer than two non-missing cells have an entropy of \code{NA}.
 }
 \description{
-Calculates Zhao's entropy for landscape mosaics based on the Wasserstein metric (2019)
+Calculates Zhao's entropy for landscape mosaics using the Wasserstein metric
+\insertCite{zhaoCalculatingSpatialConfigurational2019a}{bespatial}.
 }
 \examples{
 library(terra)
@@ -35,5 +36,5 @@ w_dists1 = bes_m_zhao(mosaic)
 plot(mosaic, main = round(w_dists1$value, 2))
 }
 \references{
-Zhao, Y., & Zhang, X. (2019). Calculating spatial configurational entropy of a landscape mosaic based on the Wasserstein metric. Landscape Ecology, 34(8), 1849-1858. https://doi.org/10.1007/s10980-019-00876-x
+\insertAllCited{}
 }

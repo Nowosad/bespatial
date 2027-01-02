@@ -1,6 +1,7 @@
-#' Configurational entropy for landscape mosaics
+#' Cushman's configurational entropy for landscape mosaics
 #' 
-#' Calculates Cushman's configurational entropy for landscape mosaics (2015)
+#' Calculates Cushman's configurational entropy from the total edge length between classes
+#' \insertCite{cushmanCalculatingConfigurationalEntropy2016a,cushmanCalculationConfigurationalEntropy2018a}{bespatial}.
 #'
 #' @param x SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters.
 #'   Use whole numbers for class IDs and `NA` for missing cells.
@@ -25,7 +26,8 @@
 #'   The score is `NA` if all permutations give the same total edge length.
 #' @export
 #'
-#' @references Cushman, S. A. (2015). Calculating the configurational entropy of a landscape mosaic. In Landscape Ecology (Vol. 31, Issue 3, pp. 481–489). Springer Science and Business Media LLC. https://doi.org/10.1007/s10980-015-0305-2 
+#' @references \insertAllCited{}
+#'
 #' @examples
 #' library(terra)
 #' library(bespatial)

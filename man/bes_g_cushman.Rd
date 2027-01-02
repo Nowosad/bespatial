@@ -2,7 +2,7 @@
 % Please edit documentation in R/bes_g_cushman.R
 \name{bes_g_cushman}
 \alias{bes_g_cushman}
-\title{Configurational entropy for surfaces}
+\title{Cushman's configurational entropy for surfaces}
 \usage{
 bes_g_cushman(x, nr_of_permutations = 1000, independent = FALSE)
 }
@@ -31,7 +31,8 @@ The score is the log density of the observed mean slope under this distribution.
 The score is \code{NA} if all permutations give the same slope.
 }
 \description{
-Calculates Cushman's configurational entropy for surfaces (2021)
+Calculates Cushman's configurational entropy from the mean slope of a surface
+\insertCite{cushmanGeneralizingBoltzmannConfigurational2021a}{bespatial}.
 }
 \examples{
 \donttest{
@@ -45,5 +46,5 @@ Calculates Cushman's configurational entropy for surfaces (2021)
 }
 }
 \references{
-Cushman, S. A. (2021). Generalizing Boltzmann Configurational Entropy to Surfaces, Point Patterns and Landscape Mosaics. In Entropy (Vol. 23, Issue 12, p. 1616). MDPI AG. https://doi.org/10.3390/e23121616
+\insertAllCited{}
 }

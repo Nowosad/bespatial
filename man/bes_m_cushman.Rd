@@ -2,7 +2,7 @@
 % Please edit documentation in R/bes_m_cushman.R
 \name{bes_m_cushman}
 \alias{bes_m_cushman}
-\title{Configurational entropy for landscape mosaics}
+\title{Cushman's configurational entropy for landscape mosaics}
 \usage{
 bes_m_cushman(x, nr_of_permutations, independent = FALSE)
 }
@@ -34,7 +34,8 @@ this distribution.
 The score is \code{NA} if all permutations give the same total edge length.
 }
 \description{
-Calculates Cushman's configurational entropy for landscape mosaics (2015)
+Calculates Cushman's configurational entropy from the total edge length between classes
+\insertCite{cushmanCalculatingConfigurationalEntropy2016a,cushmanCalculationConfigurationalEntropy2018a}{bespatial}.
 }
 \examples{
 library(terra)
@@ -45,5 +46,5 @@ plot(mosaic, main = round(ce1$value, 2))
 bes_m_cushman(mosaic, 1000, independent = TRUE)
 }
 \references{
-Cushman, S. A. (2015). Calculating the configurational entropy of a landscape mosaic. In Landscape Ecology (Vol. 31, Issue 3, pp. 481–489). Springer Science and Business Media LLC. https://doi.org/10.1007/s10980-015-0305-2
+\insertAllCited{}
 }

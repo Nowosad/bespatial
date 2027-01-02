@@ -1,4 +1,5 @@
 ---
+bibliography: inst/REFERENCES.bib
 output:
   github_document:
     pandoc_args: ["--wrap=preserve"]
@@ -24,7 +25,7 @@ knitr::opts_chunk$set(
 
 
 The goal of **bespatial** is to calculate several entropy metrics for spatial data inspired by Boltzmann's entropy formula.
-It includes metrics introduced by Cushman for landscape mosaics (Cushman (2015)), landscape gradients and point patterns (Cushman (2021)); by Zhao and Zhang for landscape mosaics (2019); and by Gao et al. for landscape gradients (2017, 2019).
+It includes methods for landscape mosaics [@cushmanCalculatingConfigurationalEntropy2016a; @cushmanCalculationConfigurationalEntropy2018a; @zhaoCalculatingSpatialConfigurational2019a], landscape gradients [@gaoHierarchybasedSolutionCalculate2017a; @Gao2018; @gaoAggregationbasedMethodComputing2019b; @cushmanGeneralizingBoltzmannConfigurational2021a], and point patterns [@cushmanGeneralizingBoltzmannConfigurational2021a].
 
 ## Installation
 
@@ -80,26 +81,23 @@ Each function in this package has a similar name:
 
 ```{r, echo=FALSE}
 fun = c("`bes_m_cushman()`", "`bes_m_zhao()`", "`bes_g_cushman()`", "`bes_g_gao()`", "`bes_p_cushman()`")
-desc = c("Cushman's configurational entropy for landscape mosaics (2015)",
-         "Zhao's configurational entropy for landscape mosaics based on the Wasserstein metric (2019)",
-         "Cushman's configurational entropy for surfaces (2021)",
-         "Boltzmann entropy of a landscape gradient by Gao (2017, 2019)", 
-         "Cushman's configurational entropy for point patterns (2021)")
+desc = c("Cushman's configurational entropy for landscape mosaics [-@cushmanCalculatingConfigurationalEntropy2016a; -@cushmanCalculationConfigurationalEntropy2018a]",
+         "Zhao's entropy for landscape mosaics based on the Wasserstein metric [-@zhaoCalculatingSpatialConfigurational2019a]",
+         "Cushman's configurational entropy for surfaces [-@cushmanGeneralizingBoltzmannConfigurational2021a]",
+         "Gao's methods for calculating the Boltzmann entropy of landscape gradients [-@gaoHierarchybasedSolutionCalculate2017a; -@Gao2018; -@gaoAggregationbasedMethodComputing2019b]",
+         "Cushman's configurational entropy for point patterns [-@cushmanGeneralizingBoltzmannConfigurational2021a]")
 df = data.frame(fun, desc)
 colnames(df) = c("Function", "Description")
 knitr::kable(df)
 ```
 
+`bes_g_gao()` uses the **belg** package [@nowosadBelgToolCalculating2020].
+
 <!-- ## Documentation -->
 
 ## References
 
-- Cushman, S. A. (2015). Calculating the configurational entropy of a landscape mosaic. In Landscape Ecology (Vol. 31, Issue 3, pp. 481–489). Springer Science and Business Media LLC. https://doi.org/10.1007/s10980-015-0305-2 
-- Cushman, S. (2018). Calculation of Configurational Entropy in Complex Landscapes. In Entropy (Vol. 20, Issue 4, p. 298). MDPI AG. https://doi.org/10.3390/e20040298 
-- Cushman, S. A. (2021). Generalizing Boltzmann Configurational Entropy to Surfaces, Point Patterns and Landscape Mosaics. In Entropy (Vol. 23, Issue 12, p. 1616). MDPI AG. https://doi.org/10.3390/e23121616 
-- Gao, Peichao, Hong Zhang, and Zhilin Li. "A hierarchy-based solution to calculate the configurational entropy of landscape gradients." Landscape Ecology 32(6) (2017): 1133-1146.
-- Gao, Peichao and Zhilin Li. "Aggregation-based method for computing absolute Boltzmann entropy of landscape gradient with full thermodynamic consistency." Landscape Ecology (2019).
-- Zhao, Y., & Zhang, X. (2019). Calculating spatial configurational entropy of a landscape mosaic based on the Wasserstein metric. Landscape Ecology, 34(8), 1849-1858. https://doi.org/10.1007/s10980-019-00876-x
+<div id="refs"></div>
 
 ## Contribution
 

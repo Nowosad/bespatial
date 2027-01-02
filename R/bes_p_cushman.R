@@ -1,6 +1,7 @@
-#' Configurational entropy for point patterns
+#' Cushman's configurational entropy for point patterns
 #' 
-#' Calculates Cushman's configurational entropy for point patterns (2021)
+#' Calculates Cushman's configurational entropy from the mean pairwise distance between points
+#' \insertCite{cushmanGeneralizingBoltzmannConfigurational2021a}{bespatial}.
 #'
 #' @param x SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more rasters with one value and NAs
 #' @param nr_of_permutations Number of permutations (an integer of at least 2).
@@ -26,7 +27,7 @@
 #'   With `independent = FALSE`, all scores are `NA` if the first score is `NA`.
 #' @export
 #' 
-#' @references Cushman, S. A. (2021). Generalizing Boltzmann Configurational Entropy to Surfaces, Point Patterns and Landscape Mosaics. In Entropy (Vol. 23, Issue 12, p. 1616). MDPI AG. https://doi.org/10.3390/e23121616 
+#' @references \insertAllCited{}
 #'
 #' @examples
 #' \donttest{

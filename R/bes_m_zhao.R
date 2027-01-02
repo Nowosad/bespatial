@@ -1,6 +1,7 @@
 #' Zhao's entropy for landscape mosaics
 #' 
-#' Calculates Zhao's entropy for landscape mosaics based on the Wasserstein metric (2019) 
+#' Calculates Zhao's entropy for landscape mosaics using the Wasserstein metric
+#' \insertCite{zhaoCalculatingSpatialConfigurational2019a}{bespatial}.
 #'
 #' @param x SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters.
 #'   Use whole numbers for class IDs and `NA` for missing cells.
@@ -17,7 +18,8 @@
 #'   Layers with fewer than two non-missing cells have an entropy of `NA`.
 #' @export
 #'
-#' @references Zhao, Y., & Zhang, X. (2019). Calculating spatial configurational entropy of a landscape mosaic based on the Wasserstein metric. Landscape Ecology, 34(8), 1849-1858. https://doi.org/10.1007/s10980-019-00876-x
+#' @references \insertAllCited{}
+#'
 #' @examples
 #' library(terra)
 #' library(bespatial)

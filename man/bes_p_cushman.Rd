@@ -2,7 +2,7 @@
 % Please edit documentation in R/bes_p_cushman.R
 \name{bes_p_cushman}
 \alias{bes_p_cushman}
-\title{Configurational entropy for point patterns}
+\title{Cushman's configurational entropy for point patterns}
 \usage{
 bes_p_cushman(x, nr_of_permutations, independent = FALSE)
 }
@@ -35,7 +35,8 @@ give the same mean pairwise distance.
 With \code{independent = FALSE}, all scores are \code{NA} if the first score is \code{NA}.
 }
 \description{
-Calculates Cushman's configurational entropy for point patterns (2021)
+Calculates Cushman's configurational entropy from the mean pairwise distance between points
+\insertCite{cushmanGeneralizingBoltzmannConfigurational2021a}{bespatial}.
 }
 \examples{
 \donttest{
@@ -49,5 +50,5 @@ Calculates Cushman's configurational entropy for point patterns (2021)
 }
 }
 \references{
-Cushman, S. A. (2021). Generalizing Boltzmann Configurational Entropy to Surfaces, Point Patterns and Landscape Mosaics. In Entropy (Vol. 23, Issue 12, p. 1616). MDPI AG. https://doi.org/10.3390/e23121616
+\insertAllCited{}
 }

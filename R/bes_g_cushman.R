@@ -1,6 +1,7 @@
-#' Configurational entropy for surfaces
+#' Cushman's configurational entropy for surfaces
 #' 
-#' Calculates Cushman's configurational entropy for surfaces (2021)
+#' Calculates Cushman's configurational entropy from the mean slope of a surface
+#' \insertCite{cushmanGeneralizingBoltzmannConfigurational2021a}{bespatial}.
 #'
 #' @param x SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more continuous rasters
 #' @param nr_of_permutations Number of permutations (an integer of at least 2).
@@ -22,7 +23,7 @@
 #'   The score is `NA` if all permutations give the same slope.
 #' @export
 #' 
-#' @references Cushman, S. A. (2021). Generalizing Boltzmann Configurational Entropy to Surfaces, Point Patterns and Landscape Mosaics. In Entropy (Vol. 23, Issue 12, p. 1616). MDPI AG. https://doi.org/10.3390/e23121616 
+#' @references \insertAllCited{}
 #'
 #' @examples
 #' \donttest{
