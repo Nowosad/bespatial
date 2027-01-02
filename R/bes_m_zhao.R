@@ -75,10 +75,9 @@ bes_m_zhao_single = function(x, directions){
 }
 
 create_expanded_log = function(counts){
-  sizes = vector(mode = "integer", length = max(counts))
-  for (i in seq_len(max(counts))){
-    sizes[i] = length(counts[counts >= i])
-  }
+  frequencies = tabulate(counts)
+  # sizes[i] counts the groups with at least i cells.
+  sizes = rev(cumsum(rev(frequencies)))
   data.frame(v = seq_along(sizes),
              w = sizes,
              p = sizes/sum(sizes)
