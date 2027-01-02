@@ -31,8 +31,8 @@ bes_m_cushman = function(x, nr_of_permutations, independent = FALSE){
     result = do.call(rbind, result)
     result$layer = seq_len(nrow(result))
   } else {
-    p = permute_raster(x[[1]], nr_of_permutations)
-    p_te = vapply(p, get_total_edge, resolution = terra::res(x), FUN.VALUE = numeric(1))
+    # Shuffle the first layer to estimate the null distribution of total edge length.
+    p_te = permute_raster(x, nr_of_permutations, get_total_edge, resolution = terra::res(x))
     mean_te = mean(p_te)
     sd_te = stats::sd(p_te)
     if (isTRUE(sd_te == 0)){

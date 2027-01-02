@@ -36,7 +36,6 @@ bes_p_cushman = function(x, nr_of_permutations, independent = FALSE){
     result = do.call(rbind, result)
     result$layer = seq_len(nrow(result))
   } else {
-    p = permute_raster(x[[1]], nr_of_permutations)
     x_dist = apply(terra::as.array(x), 3, get_distance, x)
     if (anyNA(x_dist)){
       warning("Fewer than two points in layer(s) ",
@@ -44,7 +43,8 @@ bes_p_cushman = function(x, nr_of_permutations, independent = FALSE){
     }
     p_dist = NA_real_
     if (!is.na(x_dist[1])){
-      p_dist = vapply(p, get_distance, x, FUN.VALUE = numeric(1))
+      # Shuffle the first layer to estimate the null distribution of mean pairwise distance.
+      p_dist = permute_raster(x, nr_of_permutations, get_distance, x)
     }
     mean_dist = mean(p_dist)
     sd_dist = stats::sd(p_dist)

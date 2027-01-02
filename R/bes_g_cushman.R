@@ -34,8 +34,8 @@ bes_g_cushman = function(x, nr_of_permutations = 1000, independent = FALSE){
     result = do.call(rbind, result)
     result$layer = seq_len(nrow(result))
   } else {
-    p = permute_raster(x[[1]], nr_of_permutations)
-    p_slope = vapply(p, get_slope, FUN.VALUE = numeric(1))
+    # Shuffle the first layer to estimate the null distribution of mean slope.
+    p_slope = permute_raster(x, nr_of_permutations, get_slope)
     mean_slope = mean(p_slope)
     sd_slope = stats::sd(p_slope)
     if (isTRUE(sd_slope == 0)){
