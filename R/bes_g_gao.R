@@ -28,7 +28,12 @@
 #' with full thermodynamic consistency"
 #' Landscape Ecology (2019)
 #'
-#' @return A tibble
+#' @return A tibble with one row per layer and four columns.
+#'
+#'   * `layer` is the layer number.
+#'   * `type` is `"gradient"`.
+#'   * `metric` is `"gao"`.
+#'   * `value` is the Boltzmann entropy.
 #' @export
 #'
 #' @examples

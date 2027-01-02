@@ -11,12 +11,23 @@ bes_g_cushman(x, nr_of_permutations = 1000, independent = FALSE)
 
 \item{nr_of_permutations}{Number of permutations (an integer of at least 2).}
 
-\item{independent}{Should an independent set of permutations be performed for each input raster?
-\code{TRUE}/\code{FALSE}.
-Use \code{FALSE} (default) when each of your input rasters has the same configuration.}
+\item{independent}{If \code{FALSE} (default), the function uses permutations of
+the first layer to score all layers.
+Set to \code{TRUE} to permute each layer separately if any value (including
+\code{NA}) occurs a different number of times across layers.}
 }
 \value{
-A tibble with one row per layer.
+A tibble with one row per layer and four columns.
+\itemize{
+\item \code{layer} is the layer number.
+\item \code{type} is \code{"gradient"}.
+\item \code{metric} is \code{"cushman"}.
+\item \code{value} is the configurational entropy score.
+}
+
+The function fits a normal distribution to the mean slopes of the permuted layers.
+The score is the log density of the observed mean slope under this distribution.
+
 The score is \code{NA} if all permutations give the same slope.
 }
 \description{

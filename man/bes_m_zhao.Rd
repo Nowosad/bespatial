@@ -14,7 +14,14 @@ Use whole numbers for class IDs and \code{NA} for missing cells.}
 considered as neighbours: 4 (rook's case), 8 (queen's case)}
 }
 \value{
-A tibble with one row per layer.
+A tibble with one row per layer and four columns.
+\itemize{
+\item \code{layer} is the layer number.
+\item \code{type} is \code{"mosaic"}.
+\item \code{metric} is \code{"zhao"}.
+\item \code{value} is Zhao's entropy.
+}
+
 Layers with fewer than two non-missing cells have an entropy of \code{NA}.
 }
 \description{

@@ -5,11 +5,23 @@
 #' @param x SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters.
 #'   Use whole numbers for class IDs and `NA` for missing cells.
 #' @param nr_of_permutations Number of permutations (an integer of at least 2).
-#' @param independent Should an independent set of permutations be performed for each input raster?
-#'   `TRUE`/`FALSE`.
-#'   Use `FALSE` (default) when each of your input rasters has the same configuration (proportion of categories).
+#' @param independent If `FALSE` (default), the function uses permutations of
+#'   the first layer to score all layers.
+#'   Set to `TRUE` to permute each layer separately if layers differ in the
+#'   number of cells in any class or the number of missing cells.
 #'
-#' @return A tibble with one row per layer.
+#' @return A tibble with one row per layer and four columns.
+#'
+#'   * `layer` is the layer number.
+#'   * `type` is `"mosaic"`.
+#'   * `metric` is `"cushman"`.
+#'   * `value` is the configurational entropy score.
+#'
+#'   The function fits a normal distribution to the total edge lengths of
+#'   the permuted layers.
+#'   The score is the log density of the observed total edge length under
+#'   this distribution.
+#'
 #'   The score is `NA` if all permutations give the same total edge length.
 #' @export
 #'

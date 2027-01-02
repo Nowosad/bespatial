@@ -11,12 +11,25 @@ bes_p_cushman(x, nr_of_permutations, independent = FALSE)
 
 \item{nr_of_permutations}{Number of permutations (an integer of at least 2).}
 
-\item{independent}{Should an independent set of permutations be performed for each input raster?
-\code{TRUE}/\code{FALSE}.
-Use \code{FALSE} (default) when each of your input rasters has the same configuration.}
+\item{independent}{If \code{FALSE} (default), the function uses permutations of
+the first layer to score all layers.
+Set to \code{TRUE} to permute each layer separately if layers contain
+different numbers of points.}
 }
 \value{
-A tibble with one row per layer.
+A tibble with one row per layer and four columns.
+\itemize{
+\item \code{layer} is the layer number.
+\item \code{type} is \code{"point_pattern"}.
+\item \code{metric} is \code{"cushman"}.
+\item \code{value} is the configurational entropy score.
+}
+
+The function fits a normal distribution to the mean pairwise distances
+of the permuted layers.
+The score is the log density of the observed mean pairwise distance
+under this distribution.
+
 The score is \code{NA} if a layer has fewer than two points or all permutations
 give the same mean pairwise distance.
 With \code{independent = FALSE}, all scores are \code{NA} if the first score is \code{NA}.

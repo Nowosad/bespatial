@@ -4,11 +4,23 @@
 #'
 #' @param x SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more rasters with one value and NAs
 #' @param nr_of_permutations Number of permutations (an integer of at least 2).
-#' @param independent Should an independent set of permutations be performed for each input raster?
-#'   `TRUE`/`FALSE`.
-#'   Use `FALSE` (default) when each of your input rasters has the same configuration.
+#' @param independent If `FALSE` (default), the function uses permutations of
+#'   the first layer to score all layers.
+#'   Set to `TRUE` to permute each layer separately if layers contain
+#'   different numbers of points.
 #'
-#' @return A tibble with one row per layer.
+#' @return A tibble with one row per layer and four columns.
+#'
+#'   * `layer` is the layer number.
+#'   * `type` is `"point_pattern"`.
+#'   * `metric` is `"cushman"`.
+#'   * `value` is the configurational entropy score.
+#'
+#'   The function fits a normal distribution to the mean pairwise distances
+#'   of the permuted layers.
+#'   The score is the log density of the observed mean pairwise distance
+#'   under this distribution.
+#'
 #'   The score is `NA` if a layer has fewer than two points or all permutations
 #'   give the same mean pairwise distance.
 #'   With `independent = FALSE`, all scores are `NA` if the first score is `NA`.

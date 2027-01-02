@@ -12,12 +12,25 @@ Use whole numbers for class IDs and \code{NA} for missing cells.}
 
 \item{nr_of_permutations}{Number of permutations (an integer of at least 2).}
 
-\item{independent}{Should an independent set of permutations be performed for each input raster?
-\code{TRUE}/\code{FALSE}.
-Use \code{FALSE} (default) when each of your input rasters has the same configuration (proportion of categories).}
+\item{independent}{If \code{FALSE} (default), the function uses permutations of
+the first layer to score all layers.
+Set to \code{TRUE} to permute each layer separately if layers differ in the
+number of cells in any class or the number of missing cells.}
 }
 \value{
-A tibble with one row per layer.
+A tibble with one row per layer and four columns.
+\itemize{
+\item \code{layer} is the layer number.
+\item \code{type} is \code{"mosaic"}.
+\item \code{metric} is \code{"cushman"}.
+\item \code{value} is the configurational entropy score.
+}
+
+The function fits a normal distribution to the total edge lengths of
+the permuted layers.
+The score is the log density of the observed total edge length under
+this distribution.
+
 The score is \code{NA} if all permutations give the same total edge length.
 }
 \description{

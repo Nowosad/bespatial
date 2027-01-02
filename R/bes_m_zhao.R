@@ -7,7 +7,13 @@
 #' @param neighbourhood The number of directions in which cell adjacencies are
 #' considered as neighbours: 4 (rook's case), 8 (queen's case) 
 #'
-#' @return A tibble with one row per layer.
+#' @return A tibble with one row per layer and four columns.
+#'
+#'   * `layer` is the layer number.
+#'   * `type` is `"mosaic"`.
+#'   * `metric` is `"zhao"`.
+#'   * `value` is Zhao's entropy.
+#'
 #'   Layers with fewer than two non-missing cells have an entropy of `NA`.
 #' @export
 #'

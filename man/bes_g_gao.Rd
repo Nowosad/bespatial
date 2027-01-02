@@ -26,7 +26,13 @@ for the aggregation-based method (Gao et al., 2019).}
 \item{relative}{Should a relative or absolute entropy be calculated? TRUE or FALSE (default).}
 }
 \value{
-A tibble
+A tibble with one row per layer and four columns.
+\itemize{
+\item \code{layer} is the layer number.
+\item \code{type} is \code{"gradient"}.
+\item \code{metric} is \code{"gao"}.
+\item \code{value} is the Boltzmann entropy.
+}
 }
 \description{
 Calculates the Boltzmann entropy of a landscape gradient by Gao (2017, 2019)
