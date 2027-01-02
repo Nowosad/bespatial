@@ -6,7 +6,7 @@
 \alias{bespatial-package}
 \title{bespatial: Boltzmann Entropy for Spatial Data}
 \description{
-Calculates several entropy metrics for spatial data inspired by Boltzmann's entropy formula. It includes methods for landscape mosaics by Cushman (2016) \doi{10.1007/s10980-015-0305-2} and Zhao and Zhang (2019) \doi{10.1007/s10980-019-00876-x}, and for landscape gradients and point patterns by Cushman (2021) \doi{10.3390/e23121616}. It also implements methods for landscape gradients by Gao et al. (2017) \doi{10.1007/s10980-017-0515-x}, Gao et al. (2018) \doi{10.1111/tgis.12315}, and Gao and Li (2019) \doi{10.1007/s10980-019-00854-3}.
+Calculates several entropy metrics for spatial data inspired by Boltzmann's entropy formula. It includes metrics introduced by Cushman for landscape mosaics (Cushman (2016) \doi{10.1007/s10980-015-0305-2}), and landscape gradients and point patterns (Cushman (2021) \doi{10.3390/e23121616}); by Zhao and Zhang for landscape mosaics (Zhao and Zhang (2019) \doi{10.1007/s10980-019-00876-x}); and by Gao et al. for landscape gradients (Gao et al. (2017) \doi{10.1007/s10980-017-0515-x}; Gao et al. (2018) \doi{10.1111/tgis.12315}; Gao and Li (2019) \doi{10.1007/s10980-019-00854-3}).
 }
 \seealso{
 Useful links:
