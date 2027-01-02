@@ -9,7 +9,7 @@ get_distance(p, x)
 \arguments{
 \item{p}{A matrix}
 
-\item{x}{A SpatRaster with proper metadata (e.g., extent and CRS)}
+\item{x}{A SpatRaster defining the grid geometry}
 }
 \value{
 An average distance between points
@@ -18,6 +18,6 @@ An average distance between points
 Calculates an average distance between non-NA cells
 }
 \details{
-It converts permuted matrix into a vector dataset, and
-calculates an average distance between the points
+Distances are measured between cell centers.
+Without a coordinate reference system, distances are Euclidean in grid units.
 }

@@ -33,8 +33,8 @@ NumericMatrix cslope(NumericMatrix x,
         int neig_row = neig_coords[h][1] + row;
         if (neig_col >= 0 &&
             neig_row >= 0 &&
-            neig_col < ncols &&
-            neig_row < nrows) {
+            neig_col < static_cast<int>(ncols) &&
+            neig_row < static_cast<int>(nrows)) {
           const double neigh = x[neig_col * nrows + neig_row];
           if (!std::isfinite(neigh))
             continue;

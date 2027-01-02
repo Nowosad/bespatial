@@ -39,7 +39,8 @@ bes_g_gao = function(x,
                          na_adjust = TRUE,
                          base = "log10",
                          relative = FALSE){
-  if (!inherits(x, "SpatRaster")){
+  direct_matrix = is.matrix(x) && length(x) > 0
+  if (!direct_matrix && !inherits(x, "SpatRaster")){
     x = to_terra(x)
   }
   value = belg::get_boltzmann(x = x, method = method, na_adjust = na_adjust,

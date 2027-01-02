@@ -6,3 +6,8 @@ test_that("bes_g_gao computes absolute and relative entropy for a two-level grad
   expect_equal(absolute$value, log10(6))
   expect_equal(relative$value, 3 * log2(6))
 })
+
+test_that("Gao entropy agrees for matrices and rasters with fractional and missing values", {
+  x = matrix(c(-1.5, 0.5, NA, 0.5), nrow = 2)
+  expect_equal(bes_g_gao(x), bes_g_gao(terra::rast(x)))
+})

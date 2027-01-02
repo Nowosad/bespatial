@@ -38,6 +38,10 @@ With \code{independent = FALSE}, all scores are \code{NA} if the first score is 
 Calculates Cushman's configurational entropy from the mean pairwise distance between points
 \insertCite{cushmanGeneralizingBoltzmannConfigurational2021a}{bespatial}.
 }
+\details{
+For matrices, arrays and rasters without a coordinate reference
+system, distances are Euclidean distances between cell centers in grid units.
+}
 \examples{
 \donttest{
   library(terra)

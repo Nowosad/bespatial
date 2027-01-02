@@ -10,6 +10,9 @@
 #'   Set to `TRUE` to permute each layer separately if layers contain
 #'   different numbers of points.
 #'
+#' @details For matrices, arrays and rasters without a coordinate reference
+#' system, distances are Euclidean distances between cell centers in grid units.
+#'
 #' @return A tibble with one row per layer and four columns.
 #'
 #'   * `layer` is the layer number.

@@ -1,3 +1,11 @@
+test_that("distances without a CRS use the grid's cell spacing without warnings", {
+  x = terra::rast(nrows = 2, ncols = 2, xmin = 0, xmax = 6, ymin = 0, ymax = 8, crs = "")
+  p = matrix(c(1, 1, NA, 1), nrow = 2)
+
+  distance = expect_silent(get_distance(p, x))
+  expect_equal(distance, mean(c(3, 4, 5)))
+})
+
 test_that("bes_p_cushman returns one entropy value per point-pattern layer", {
   set.seed(2021-10-11)
   ce3 = bes_p_cushman(point_pattern, 100)
