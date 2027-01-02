@@ -62,7 +62,7 @@
 
 
 <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>A SpatRaster with proper metadata (e.g., extent and CRS)</p></dd>
+<dd><p>A SpatRaster defining the grid geometry</p></dd>
 
 </dl></div>
     <div id="value">
@@ -71,8 +71,8 @@
     </div>
     <div id="details">
     <h2>Details</h2>
-    <p>It converts permuted matrix into a vector dataset, and
-calculates an average distance between the points</p>
+    <p>Distances are measured between cell centers.
+Without a coordinate reference system, distances are Euclidean in grid units.</p>
     </div>
 
   </div>
