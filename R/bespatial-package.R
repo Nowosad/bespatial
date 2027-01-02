@@ -6,5 +6,6 @@
 ## usethis namespace: start
 #' @useDynLib bespatial, .registration = TRUE
 #' @importFrom Rcpp sourceCpp
+#' @importFrom Rdpack reprompt
 ## usethis namespace: end
 NULL

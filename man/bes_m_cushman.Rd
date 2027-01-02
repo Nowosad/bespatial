@@ -2,25 +2,40 @@
 % Please edit documentation in R/bes_m_cushman.R
 \name{bes_m_cushman}
 \alias{bes_m_cushman}
-\title{Configurational entropy for landscape mosaics}
+\title{Cushman's configurational entropy for landscape mosaics}
 \usage{
 bes_m_cushman(x, nr_of_permutations, independent = FALSE)
 }
 \arguments{
-\item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters}
+\item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more categorical rasters.
+Use whole numbers for class IDs and \code{NA} for missing cells.}
 
-\item{nr_of_permutations}{Number of permutations performed on each input raster to calculate
-possible distribution of total edge values}
+\item{nr_of_permutations}{Number of permutations (an integer of at least 2).}
 
-\item{independent}{Should an independent set of permutations be performed for each input raster?
-\code{TRUE}/\code{FALSE}.
-Use \code{FALSE} (default) when each of your input rasters has the same configuration (proportion of categories).}
+\item{independent}{If \code{FALSE} (default), the function uses permutations of
+the first layer to score all layers.
+Set to \code{TRUE} to permute each layer separately if layers differ in the
+number of cells in any class or the number of missing cells.}
 }
 \value{
-A tibble
+A tibble with one row per layer and four columns.
+\itemize{
+\item \code{layer} is the layer number.
+\item \code{type} is \code{"mosaic"}.
+\item \code{metric} is \code{"cushman"}.
+\item \code{value} is the configurational entropy score.
+}
+
+The function fits a normal distribution to the total edge lengths of
+the permuted layers.
+The score is the log density of the observed total edge length under
+this distribution.
+
+The score is \code{NA} if all permutations give the same total edge length.
 }
 \description{
-Calculates Cushman's configurational entropy for landscape mosaics (2015)
+Calculates Cushman's configurational entropy from the total edge length between classes
+\insertCite{cushmanCalculatingConfigurationalEntropy2016a,cushmanCalculationConfigurationalEntropy2018a}{bespatial}.
 }
 \examples{
 library(terra)
@@ -31,5 +46,5 @@ plot(mosaic, main = round(ce1$value, 2))
 bes_m_cushman(mosaic, 1000, independent = TRUE)
 }
 \references{
-Cushman, S. A. (2015). Calculating the configurational entropy of a landscape mosaic. In Landscape Ecology (Vol. 31, Issue 3, pp. 481–489). Springer Science and Business Media LLC. https://doi.org/10.1007/s10980-015-0305-2
+\insertAllCited{}
 }

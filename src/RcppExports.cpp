@@ -12,12 +12,12 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
 // cslope
-NumericMatrix cslope(IntegerMatrix x, const arma::imat directions);
+NumericMatrix cslope(NumericMatrix x, const arma::imat directions);
 RcppExport SEXP _bespatial_cslope(SEXP xSEXP, SEXP directionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< IntegerMatrix >::type x(xSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type x(xSEXP);
     Rcpp::traits::input_parameter< const arma::imat >::type directions(directionsSEXP);
     rcpp_result_gen = Rcpp::wrap(cslope(x, directions));
     return rcpp_result_gen;

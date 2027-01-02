@@ -2,18 +2,22 @@
 % Please edit documentation in R/permute_raster.R
 \name{permute_raster}
 \alias{permute_raster}
-\title{Permute values in the input raster}
+\title{Calculate a statistic for each permutation of a raster}
 \usage{
-permute_raster(x, nr_of_permutations)
+permute_raster(x, nr_of_permutations, fun, ...)
 }
 \arguments{
-\item{x}{SpatRaster object (\code{\link[terra:rast]{terra::rast()}}) containing one or more rasters}
+\item{x}{A SpatRaster. Only its first layer is permuted.}
 
-\item{nr_of_permutations}{Number of permutations performed on each input raster}
+\item{nr_of_permutations}{Number of permutations (an integer of at least 2).}
+
+\item{fun}{A function that takes a matrix and returns one number.}
+
+\item{...}{Additional arguments passed to \code{fun}.}
 }
 \value{
-A list of matrices
+A numeric vector with one value per permutation.
 }
 \description{
-Permute values in the input raster
+Calculate a statistic for each permutation of a raster
 }

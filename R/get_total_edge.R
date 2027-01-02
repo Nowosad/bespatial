@@ -11,7 +11,12 @@
 get_total_edge = function(x, resolution, neighbourhood = as.matrix(4)){
   resolution_x = resolution[[1]]
   resolution_y = resolution[[2]]
+  storage.mode(x) = "integer" # Use the same class IDs as comat.
   neighbor_matrix = comat::get_coma(x, neighbourhood = neighbourhood)
-  edge_total = sum(neighbor_matrix[lower.tri(neighbor_matrix)]) * resolution_x
-  return(edge_total)
+  edge_count = sum(neighbor_matrix[lower.tri(neighbor_matrix)])
+  if (resolution_x != resolution_y && length(neighbourhood) == 1 && neighbourhood == 4){
+    vertical = sum(x[, -1] != x[, -ncol(x)], na.rm = TRUE)
+    return((edge_count - vertical) * resolution_x + vertical * resolution_y)
+  }
+  return(edge_count * resolution_x)
 }

@@ -1,7 +1,7 @@
-set.seed(2021-10-11)
-ce3 = bes_p_cushman(point_pattern, 100)
+test_that("bes_p_cushman returns one entropy value per point-pattern layer", {
+  set.seed(2021-10-11)
+  ce3 = bes_p_cushman(point_pattern, 100)
 
-test_that("bes_p_cushman works", {
   expect_equal(nrow(ce3), 11)
   expect_equal(ncol(ce3), 4)
   # expect_equal(ce3$mean_distance[[1]], 1806823, tolerance = 0.001)

@@ -2,25 +2,42 @@
 % Please edit documentation in R/bes_g_cushman.R
 \name{bes_g_cushman}
 \alias{bes_g_cushman}
-\title{Configurational entropy for surfaces}
+\title{Cushman's configurational entropy for surfaces}
 \usage{
 bes_g_cushman(x, nr_of_permutations = 1000, independent = FALSE)
 }
 \arguments{
 \item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more continuous rasters}
 
-\item{nr_of_permutations}{Number of permutations performed on each input raster to calculate
-possible distribution of "slope" values}
+\item{nr_of_permutations}{Number of permutations (an integer of at least 2).}
 
-\item{independent}{Should an independent set of permutations be performed for each input raster?
-\code{TRUE}/\code{FALSE}.
-Use \code{FALSE} (default) when each of your input rasters has the same configuration.}
+\item{independent}{If \code{FALSE} (default), the function uses permutations of
+the first layer to score all layers.
+Set to \code{TRUE} to permute each layer separately if any value (including
+\code{NA}) occurs a different number of times across layers.}
 }
 \value{
-A tibble
+A tibble with one row per layer and four columns.
+\itemize{
+\item \code{layer} is the layer number.
+\item \code{type} is \code{"gradient"}.
+\item \code{metric} is \code{"cushman"}.
+\item \code{value} is the configurational entropy score.
+}
+
+The function fits a normal distribution to the mean slopes of the permuted layers.
+The score is the log density of the observed mean slope under this distribution.
+
+The score is \code{NA} if all permutations give the same slope.
 }
 \description{
-Calculates Cushman's configurational entropy for surfaces (2021)
+Calculates Cushman's configurational entropy from the mean slope of a surface
+\insertCite{cushmanGeneralizingBoltzmannConfigurational2021a}{bespatial}.
+}
+\note{
+For each cell, this function sums the absolute differences between
+its value and those of its four orthogonal neighbors.
+This differs from the approach described in Cushman's paper, which describes averaging these differences.
 }
 \examples{
 \donttest{
@@ -34,5 +51,5 @@ Calculates Cushman's configurational entropy for surfaces (2021)
 }
 }
 \references{
-Cushman, S. A. (2021). Generalizing Boltzmann Configurational Entropy to Surfaces, Point Patterns and Landscape Mosaics. In Entropy (Vol. 23, Issue 12, p. 1616). MDPI AG. https://doi.org/10.3390/e23121616
+\insertAllCited{}
 }

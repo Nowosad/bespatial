@@ -2,25 +2,41 @@
 % Please edit documentation in R/bes_p_cushman.R
 \name{bes_p_cushman}
 \alias{bes_p_cushman}
-\title{Configurational entropy for point patterns}
+\title{Cushman's configurational entropy for point patterns}
 \usage{
 bes_p_cushman(x, nr_of_permutations, independent = FALSE)
 }
 \arguments{
 \item{x}{SpatRaster, stars, RasterLayer, RasterStack, RasterBrick, matrix, or array containing one or more rasters with one value and NAs}
 
-\item{nr_of_permutations}{Number of permutations performed on each input raster to calculate
-possible distribution of the number of nearest neighbors}
+\item{nr_of_permutations}{Number of permutations (an integer of at least 2).}
 
-\item{independent}{Should an independent set of permutations be performed for each input raster?
-\code{TRUE}/\code{FALSE}.
-Use \code{FALSE} (default) when each of your input rasters has the same configuration.}
+\item{independent}{If \code{FALSE} (default), the function uses permutations of
+the first layer to score all layers.
+Set to \code{TRUE} to permute each layer separately if layers contain
+different numbers of points.}
 }
 \value{
-A tibble
+A tibble with one row per layer and four columns.
+\itemize{
+\item \code{layer} is the layer number.
+\item \code{type} is \code{"point_pattern"}.
+\item \code{metric} is \code{"cushman"}.
+\item \code{value} is the configurational entropy score.
+}
+
+The function fits a normal distribution to the mean pairwise distances
+of the permuted layers.
+The score is the log density of the observed mean pairwise distance
+under this distribution.
+
+The score is \code{NA} if a layer has fewer than two points or all permutations
+give the same mean pairwise distance.
+With \code{independent = FALSE}, all scores are \code{NA} if the first score is \code{NA}.
 }
 \description{
-Calculates Cushman's configurational entropy for point patterns (2021)
+Calculates Cushman's configurational entropy from the mean pairwise distance between points
+\insertCite{cushmanGeneralizingBoltzmannConfigurational2021a}{bespatial}.
 }
 \examples{
 \donttest{
@@ -34,5 +50,5 @@ Calculates Cushman's configurational entropy for point patterns (2021)
 }
 }
 \references{
-Cushman, S. A. (2021). Generalizing Boltzmann Configurational Entropy to Surfaces, Point Patterns and Landscape Mosaics. In Entropy (Vol. 23, Issue 12, p. 1616). MDPI AG. https://doi.org/10.3390/e23121616
+\insertAllCited{}
 }
