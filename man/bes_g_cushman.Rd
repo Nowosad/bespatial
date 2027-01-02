@@ -34,6 +34,11 @@ The score is \code{NA} if all permutations give the same slope.
 Calculates Cushman's configurational entropy from the mean slope of a surface
 \insertCite{cushmanGeneralizingBoltzmannConfigurational2021a}{bespatial}.
 }
+\note{
+For each cell, this function sums the absolute differences between
+its value and those of its four orthogonal neighbors.
+This differs from the approach described in Cushman's paper, which describes averaging these differences.
+}
 \examples{
 \donttest{
   library(bespatial)

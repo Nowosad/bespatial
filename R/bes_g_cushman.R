@@ -10,6 +10,10 @@
 #'   Set to `TRUE` to permute each layer separately if any value (including
 #'   `NA`) occurs a different number of times across layers.
 #'
+#' @note For each cell, this function sums the absolute differences between
+#'   its value and those of its four orthogonal neighbors.
+#'   This differs from the approach described in Cushman's paper, which describes averaging these differences.
+#'
 #' @return A tibble with one row per layer and four columns.
 #'
 #'   * `layer` is the layer number.
